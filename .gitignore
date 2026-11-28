@@ -1,0 +1,28 @@
+# Environment and generated output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+node_modules/
+.env
+.env.*
+!.env.example
+# Local-only settings
+*.local.yaml
+*.local.json
+.DS_Store
+Thumbs.db
+# KiCad/SolidWorks temporary and backup files
+*.lck
+*.kicad_prl
+*-backups/
+~$*
+# Generated firmware and logs (source, configuration, summaries retained)
+*.elf
+*.map
+*.log

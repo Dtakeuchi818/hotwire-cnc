@@ -1,0 +1,49 @@
+# 構成管理の初期テンプレート。nullは未確認。自動取得はまだ実装していない。
+schema_version: 1
+workspace_layout: siblings
+repositories:
+  hotwire-cnc:
+    phase: 0
+    url: null
+    revision: null
+    status: unverified
+  hotwire-cnc_firmware:
+    phase: 1
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_client:
+    phase: 3
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_wing-designer:
+    phase: 7
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_core:
+    phase: 8
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_cam:
+    phase: 8
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_solidworks:
+    phase: 9
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_studio:
+    phase: 13
+    url: null
+    revision: null
+    status: planned
+  hotwire-cnc_distribution:
+    phase: null
+    url: null
+    revision: null
+    status: optional

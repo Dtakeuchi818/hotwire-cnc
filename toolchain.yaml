@@ -1,0 +1,45 @@
+# 設計候補。検証後にexact_versionを設定。
+schema_version: 1
+supported_os_targets:
+- windows-11-x64
+- ubuntu-24.04-x64
+tools:
+  git:
+    phase: 0
+    exact_version: null
+  uv:
+    phase: 0
+    exact_version: null
+  python:
+    phase: 0
+    candidate_series: '3.12'
+    exact_version: null
+  esp_idf:
+    phase: 1
+    target: esp32s3
+    exact_version: null
+  kicad:
+    phase: 1
+    exact_version: null
+  solidworks:
+    phase: 9
+    optional: true
+    exact_version: null
+  nodejs:
+    phase: 13
+    candidate_series: LTS
+    exact_version: null
+  npm:
+    phase: 13
+    exact_version: null
+  pyinstaller:
+    phase: 13
+    exact_version: null
+  pywebview:
+    phase: 15
+    optional: true
+    exact_version: null
+  windows_installer:
+    phase: 14
+    candidate: Inno Setup
+    exact_version: null

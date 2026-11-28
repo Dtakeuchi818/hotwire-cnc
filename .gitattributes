@@ -1,0 +1,18 @@
+# ソースと文書の改行を統一し、OS別スクリプトは必要に応じて指定する
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sldprt binary
+*.sldasm binary
+*.slddrw binary
+*.SLDPRT binary
+*.SLDASM binary
+*.SLDDRW binary
