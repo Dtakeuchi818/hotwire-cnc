@@ -177,3 +177,9 @@
 - Windowsのビルド、基板への書き込み、シリアル出力は未確認。基板固有GPIO・USBコンソール方式は現物確認後に設定する。
 - Git: FWは `feature/1.1-bootstrap` 上の初回コミット前。親は `feature/0.2-doc-review` 上で未コミット。
 - 次: Task 1.2で基板単体へのUSB書き込みと起動ログを確認する。
+
+### 2026-12-05 — 通常の作業ブランチをmainに変更
+
+- ユーザー指定により、通常はローカルの `main` を使う。親の `main` は `feature/0.2-doc-review` の既存コミット `31aeb2e` までfast-forwardした。FWは初回コミット前のステージ済みファイルを保持して `main` に切り替えた。
+- 検証: 両リポジトリの `git status --short --branch` と親の `git diff --check`。文書更新は未コミット。pushは未実施。
+- 次: Task 1.2。

@@ -128,8 +128,8 @@ React/TypeScript/ViteとFastAPIを独立開発し、Node.js版とpackage-lock.js
 
 ## 4. Git運用
 
-- `main`: 確認済みの状態。`feature/<task-id>-<name>`、`fix/<name>`、`experiment/<name>` は作業用途。
-- タスク開始時に `git status --short --branch` で現在のブランチと未コミット変更を確認する。機能追加は `feature/<task-id>-<name>`、不具合修正は `fix/<name>` を使い、変更・確認・文書更新をタスク単位でまとめる。レビューと必要な回帰試験を終え、未実施項目を記録してから `main` に統合する。
+- 通常はローカルの `main` で作業する。作業を分ける必要がある場合は `feature/<task-id>-<name>`、`fix/<name>`、`experiment/<name>` を使う。
+- タスク開始時に `git status --short --branch` で現在のブランチと未コミット変更を確認する。変更・確認・文書更新をタスク単位でまとめ、必要な回帰試験と未実施項目を記録する。作業ブランチを使った場合はレビュー後に `main` に統合する。
 - 親の `repositories.yaml` は存在・URL・固定SHAを記録する。初期テンプレートの `null` は未確定、または親自身のrevisionのように自己参照を避ける項目を示す。親自身のrevisionは自己参照を避けるため `null` で管理する。
 - Gitタグは各リポジトリで独立した版を持つ。親のリリース時に組み合わせを固定する。正式リリースのマニフェストにSHA、依存解決結果、プロトコル、スキーマ、基板rev、ツールチェーン、ハッシュを残す。
 - GitHub Issuesは必要に応じてタスク記録に使う。進捗の正本は親 `ROADMAP.md` と `DEVELOPMENT_STATUS.md`。試験結果は `experiments/` や子の `tests/` に保存。
