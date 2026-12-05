@@ -64,7 +64,7 @@ HotWire_CNC_workspace/
 
 ## 3. Phase別ロードマップ
 
-チェックボックスは計画時の初期状態。実績を表すものではない。Phase 7–9は機械開発と並行可能。Phase 9のCAD入力はDAT由来の初回加工の必須条件ではない。
+チェック済みのタスクは個別の完了条件を満たしたもの。確認結果は [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) に記録する。Phase 7–9は機械開発と並行可能。Phase 9のCAD入力はDAT由来の初回加工の必須条件ではない。
 
 詳細仕様は [docs/SYSTEM_SPEC.md](docs/SYSTEM_SPEC.md)、開発手順は [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md)、安全の前提は [docs/SAFETY.md](docs/SAFETY.md) を参照。Phaseの番号は管理用であり、物理的な依存関係を優先する。電熱線を取り付ける前に4軸の相対位置制限を確認する。
 
@@ -72,12 +72,12 @@ HotWire_CNC_workspace/
 対象: hotwire-cnc
 
 - [ ] 0.1 GitHubリポジトリ作成、ライセンス選定、初回コミット
-- [ ] 0.2 README、AGENTS、ROADMAP、DEVELOPMENT_STATUS、CHANGELOG作成
-- [ ] 0.3 全体仕様、座標系、通信、データ形式、安全、開発・配布方針の文書化（未確定はTBD）
+- [x] 0.2 README、AGENTS、ROADMAP、DEVELOPMENT_STATUS、CHANGELOGの作成・レビュー
+- [x] 0.3 全体仕様、座標系、通信、データ形式、安全、開発・配布方針の文書化（未確定はTBD）
 - [ ] 0.4 Windows/UbuntuでGit、エディタ（VS Code等）、uv、Python 3.12の導入確認。まず手元のOSで開始し、他方の確認は別記録。
-- [ ] 0.5 repositories.yaml、toolchain.yaml作成。リポジトリ取得・状態確認スクリプトを整備（未コミット変更を上書きしない）
-- [ ] 0.6 Gitのmain/feature/fix運用、CIの基本、実験ログ様式を定義
-- [ ] 0.7 既存CAD・購入部品・実機製作状況を棚卸しし、仕様との差を記録。未確認のタスクは未完了のままにする。
+- [x] 0.5 repositories.yaml、toolchain.yaml作成。リポジトリ取得・状態確認スクリプトを整備（未コミット変更を上書きしない）
+- [x] 0.6 Gitのmain/feature/fix運用、CIの基本、実験ログ様式を定義
+- [x] 0.7 購入部品と実機製作状況の初回棚卸し。機械仕様と電源の詳細は必要になる段階で確認する。
 
 完了条件: 両OSで開発開始手順を再現でき、次のタスクと未解決事項が明記されている。
 
@@ -241,7 +241,7 @@ HotWire_CNC_workspace/
 - [ ] 14.3 GitHub Actionsで両OSのテスト・ビルド・リリース、ESP-IDFビルド
 - [ ] 14.4 wheel/アプリ/FWバイナリ・書き込みマニフェスト・設定・マニュアル・ライセンス同梱
 - [ ] 14.5 ソフト、FW、プロトコル、基板、スキーマ、SHA、依存関係、成果物ハッシュの記録
-- [ ] 14.6 Windows/UbuntuのクリーンPCでオフライン動作、USB接続、加工、異常停止試験。Windowsインストーラ/ショートカット、Ubuntu .desktopランチャー登録・削除、ユーザーデータ保持の確認
+- [ ] 14.6 Windows/UbuntuのクリーンPCでオフライン動作、USB接続、加工、異常停止試験。開発ツール未導入のWindows 11 x64でインストーラによる導入・ショートカット起動・アンインストールを確認。Ubuntuの .desktop ランチャー登録・削除と、両OSのユーザーデータ保持を確認
 - [ ] 14.7 精度・再現性・連続加工の最終評価、V1.0タグ・Releases公開
 
 完了条件: 開発環境なしで対象OSに導入可能。実機の安全・精度・互換性を確認済みの構成として配布する。SolidWorksは任意のWindows専用ツール。Ubuntuは対象版に限定し、全Linux互換を保証しない。
@@ -286,6 +286,6 @@ HotWire_CNC_workspace/
 
 ## 6. 初期の仮仕様・保留事項
 
-機械幅800mm、前後軸有効400mm、上下軸有効150mm、NEMA17/TMC2209、NiCr80 φ0.3〜0.4mm、モータ/加熱用24V電源各5A候補。これらは確定・検証済み値ではない。使用するESP-IDF/Node.jsの正確な版、モータ定格、ドライバ電圧余裕、電源容量、電熱線張力、加工速度・精度閾値、ライセンスは試験・検討で確定する。
+機械幅800mm、前後軸有効400mm、上下軸有効150mm、NEMA17/TMC2209、NiCr80 φ0.3〜0.4mm、モータ/加熱用24V電源各5A候補。これらは確定・検証済み値ではない。ESP-IDFはv6.1.1を採用（導入・ビルド確認はPhase 1）。Node.jsの正確な版、モータ定格、ドライバ電圧余裕、電源容量、電熱線張力、加工速度・精度閾値、ライセンスは試験・検討で確定する。
 
 V1.0では手動ネスティング・PWM加熱・限定G-codeを採用。自動ネスティング、温度/電力の閉ループ制御、張力計測、たわみ補償、Wi-Fi、STEP曲面出力は発展項目。

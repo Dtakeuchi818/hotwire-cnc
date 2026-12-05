@@ -1,4 +1,5 @@
-# 設計候補。検証後にexact_versionを設定。
+# exact_versionは採用版。導入・動作の確認結果はDEVELOPMENT_STATUS.mdに記録。
+# Ubuntu側の確認済みバージョンはDEVELOPMENT_STATUS.mdのTask 0.4に記録。
 schema_version: 1
 supported_os_targets:
 - windows-11-x64
@@ -17,7 +18,7 @@ tools:
   esp_idf:
     phase: 1
     target: esp32s3
-    exact_version: null
+    exact_version: '6.1.1'
   kicad:
     phase: 1
     exact_version: null

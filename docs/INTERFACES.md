@@ -78,13 +78,13 @@ T_nominal = max(dL, dR) / feed_mm_s
 
 必須: 装置ID、FW/protocol/board/configの版照合、コマンドID、ACK（受理）とDONE（完了）の区別、ERROR/ALARM、キュー空き・ハートビート、停止指令の優先処理、古い/重複した移動指令を再実行しない規則。タイムアウトで無条件に移動命令を再送しない。再接続時にキューと原点の有効性を確認し、勝手に加工再開しない。
 
-限定G-code候補: G21（mm）、G90（絶対）、G0/G1（XYUV、F mm/min）、M3 S（加熱、0〜1000を0〜100%とする案）、M5（加熱停止）、G4 P（秒とする独自仕様案）。Fの意味は前節の左右支持点基準。一般的なG-codeとの互換を保証しない。未対応コマンドを黙って無視せず、実行前に拒否する。ホーム未確立で通常のG0/G1加工は不可。
+限定G-code候補: G21（mm）、G90（絶対）、G0/G1（XYUV、F mm/min）、M3 S（加熱、0〜1000を0〜100%とする案）、M5（加熱停止）、G4 P（秒とする独自仕様案）。Fは前節の左右支持点基準とし、区間時間の計算には `feed_mm_s = F / 60` で換算する。一般的なG-codeとの互換を保証しない。未対応コマンドを黙って無視せず、実行前に拒否する。ホーム未確立で通常のG0/G1加工は不可。
 
 ## 7. 工程・状態・テレメトリ
 
 標準工程: heat OFF → 安全な材料外位置へ移動 → 予熱 → 進入 → 輪郭 → 離脱 → heat OFF → 冷却 → 退避。進入/離脱と輪郭の境界で必ず停止する必要はない。連続加工時は部品間で安全に加熱停止・再予熱。厚い後縁は閉じ方を明示する。材料置き直しは人の確認と原点/配置の再検証が必要。
 
-FW状態案: UNHOMED、HOMING、IDLE、JOG、PREHEAT、RUNNING、PAUSED、ALARM、ESTOP。状態遷移と許可コマンドを表で実装前に定義。ALARM/ESTOPでは加熱停止し、停止後に位置の有効性を再確認。PAUSEDは原則加熱OFFであり、加工面損傷・再開可否を確認する。
+FW状態案: UNHOMED、HOMING、IDLE、JOG、PREHEAT、RUNNING、PAUSED、ALARM、ESTOP。状態遷移と許可コマンドを表で実装前に定義。ALARM/ESTOPでは加熱停止し、停止後に位置の有効性を再確認。PAUSEDでは加熱OFFとし、加工面損傷と再開可否を確認する。停止・復帰条件は [SAFETY.md](SAFETY.md) に従う。
 
 テレメトリ案: timestamp_monotonic_ms, command_id, state, homed_flags, X/Y/U/V_target_mm, X/Y/U/V_estimated_mm, axis_velocity, limit_inputs, heater_duty, voltage_V, current_A, average_power_W, queue_free, alarm_code, firmware_version。PCログにはUTC時刻、プロジェクトID、部品ID、機械/材料設定の版、実行プログラムハッシュを付与する。実測していない温度や位置は実測欄を作らない。
 

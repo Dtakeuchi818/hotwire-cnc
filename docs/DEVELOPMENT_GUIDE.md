@@ -75,7 +75,7 @@ uv python install 3.12
 uv python find 3.12
 ```
 
-採用する正確なPythonパッチ版とuv版は両OSで動作を確認し、`toolchain.yaml` と各パッケージの `.python-version` 等に反映する。
+手元のOSで先に作業を進め、もう一方のOSでの環境確認は別に記録する。採用する正確なPythonパッチ版とuv版は両OSで動作を確認し、`toolchain.yaml` と各パッケージの `.python-version` 等に反映する。
 
 ### 3.2 ファームウェア環境（Phase 1）
 
@@ -104,7 +104,7 @@ uv add --dev pytest
 uv lock
 ```
 
-生成された構成・ビルドバックエンドを確認し、必要なら `src/` 構成へ整理する。通常のクローン後は以下の共通コマンドで確認する（パッケージ作成済みの場合）。
+生成された構成・ビルドバックエンドを確認し、必要なら `src/` 構成へ整理する。パッケージ作成後は、WindowsとUbuntuの各クローンで以下の共通コマンドを実行する。`uv sync --locked` で `pyproject.toml` と `uv.lock` に基づくローカルの `.venv` を再現する。
 
 ```sh
 uv sync --locked
@@ -129,21 +129,39 @@ React/TypeScript/ViteとFastAPIを独立開発し、Node.js版とpackage-lock.js
 ## 4. Git運用
 
 - `main`: 確認済みの状態。`feature/<task-id>-<name>`、`fix/<name>`、`experiment/<name>` は作業用途。
-- 1タスクで1機能を実装。変更・確認・文書更新のまとまりでコミットし、回帰試験後に統合する。
-- 親の `repositories.yaml` は存在・URL・固定SHAを記録する。初期テンプレートのnullは未確定を意味する。clone/syncスクリプトは必要な時点で実装。同期は作業ツリーの変更や未pushコミットを破壊せず、明示したrevisionを使う。
+- タスク開始時に `git status --short --branch` で現在のブランチと未コミット変更を確認する。機能追加は `feature/<task-id>-<name>`、不具合修正は `fix/<name>` を使い、変更・確認・文書更新をタスク単位でまとめる。レビューと必要な回帰試験を終え、未実施項目を記録してから `main` に統合する。
+- 親の `repositories.yaml` は存在・URL・固定SHAを記録する。初期テンプレートの `null` は未確定、または親自身のrevisionのように自己参照を避ける項目を示す。親自身のrevisionは自己参照を避けるため `null` で管理する。
 - Gitタグは各リポジトリで独立した版を持つ。親のリリース時に組み合わせを固定する。正式リリースのマニフェストにSHA、依存解決結果、プロトコル、スキーマ、基板rev、ツールチェーン、ハッシュを残す。
 - GitHub Issuesは必要に応じてタスク記録に使う。進捗の正本は親 `ROADMAP.md` と `DEVELOPMENT_STATUS.md`。試験結果は `experiments/` や子の `tests/` に保存。
 - 大容量CADはGit LFSを検討。試験の巨大生データは外部保存し、取得方法・ハッシュを記録する。配布バイナリは通常のGitコミットではなくReleasesへ。
 
+### 4.1 リポジトリの取得と状態確認
+
+親リポジトリで次を実行する。初回はuvが固定版のPyYAMLを取得する。
+
+```sh
+uv run --script scripts/repositories.py status
+uv run --script scripts/repositories.py clone
+```
+
+`status` はローカルのブランチ、HEAD、未コミット変更を表示し、指定されたコミットSHAとHEADを照合する。`clone` はURLが設定された未取得の子だけを親の隣に取得する。revisionの指定があればそのコミットをチェックアウトし、指定がなければリモートの既定ブランチを使う。既存のパスはそのまま保持する。
+
 ## 5. テストとCI
 
-Phase 1以降、作成したリポジトリごとにCIを導入する。PCパッケージはWindowsとUbuntuのmatrix、FWは固定IDFでビルドし、純粋な補間/計算ロジックをホストテストできるよう分離する。実機が必要な試験は自動CIでPASSとみなさず、条件と実測値を記録する。
+Phase 1以降、作成したリポジトリごとにGitHub Actionsを導入し、プルリクエストと `main` 更新時に対応する検査を実行する。
+
+| 対象 | 自動検査 |
+|---|---|
+| PCパッケージ | WindowsとUbuntu 24.04の各ジョブで、採用したPython・uv版とロックファイルを使い、`uv sync --locked`、`uv run pytest`、`uv build` を実行する。OS別に結果を確認する |
+| ファームウェア | 固定したESP-IDF版で対象ボード向けのビルドを実行する。純粋な補間・計算ロジックはホストで試験できるように分離する |
+
+実機試験は [実験ログのテンプレート](../templates/EXPERIMENT.md) を使い、該当する [試験ゲート](SAFETY.md#3-試験ゲート)、構成、事前に決めた合格基準、実測値を記録する。記録は親の `experiments/` に置き、進捗文書から参照する。実施していない項目は「未実施」と記録する。
 
 テスト階層: 純粋関数 → モジュール → 模擬通信 → FWビルド → 実機低リスク単体 → 非加熱統合 → 有人加工。機械・回路を変更した場合は該当下位ゲートから再評価。GUIを変更しても下位APIの動作を維持する。
 
 ## 6. 配布フロー（Phase 13–14）
 
-開発ソースを二重管理しない。CIから各OS用のPyInstaller onedir成果物を生成する。Windows上でWindows版、Ubuntu 24.04上でUbuntu版をビルドし、対応OSのクリーン環境で起動・オフライン動作・USB接続を確認する。
+開発ソースを二重管理しない。CIから各OS用のPyInstaller onedir成果物を生成する。Windows上でWindows版、Ubuntu 24.04上でUbuntu版をビルドする。各ビルドでは固定した依存関係から仮想環境を再現し、PyInstallerでPythonランタイムと実行時依存を含む成果物を生成する。Windowsインストーラにはこの成果物を収録する。対応OSのクリーン環境で起動・オフライン動作・USB接続を確認する。
 
 配布物: OS別アプリ、FW書き込み用バイナリ/ブートローダ/パーティション等と書き込みマニフェスト、機械設定テンプレート、サンプル、マニュアル、ライセンス/NOTICE、version manifest。機械・回路設計データとSolidWorksマクロは別アーカイブでもよい。サンプル翼型は再配布権限を確認する。設定テンプレートを無条件に実機へ適用しない。
 

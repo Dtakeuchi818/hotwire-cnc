@@ -37,7 +37,7 @@ uv python find 3.12
 uv run --no-project --python 3.12 python --version
 ```
 
-親は全体管理リポジトリなので、現時点で `uv init` や `.venv` 作成は不要。uvで独立したPythonパッケージを作るのはPhase 3が基本。統合補助スクリプトを作る際のみ親に必要なPython設定を追加する。
+親リポジトリで仮想環境の動作を確認する場合は `uv venv --python 3.12` で `.venv` を作成する。Ubuntuでは `source .venv/bin/activate`、Windows PowerShellでは `.\.venv\Scripts\Activate.ps1` で有効化できる。`.venv` は各PCで作成する。Pythonパッケージの開発はPhase 3から始める。
 
 ## STEP 3: GitHubで親リポジトリを準備（タスク0.1）
 

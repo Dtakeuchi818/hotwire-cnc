@@ -1,5 +1,5 @@
 # 構成管理の初期テンプレート。nullは未確認、または親リポジトリ自身の
-# revisionのように自己参照を避ける項目を示す。自動取得はまだ実装していない。
+# revisionのように自己参照を避ける項目を示す。取得手順はdocs/DEVELOPMENT_GUIDE.mdを参照。
 schema_version: 1
 workspace_layout: siblings
 repositories:

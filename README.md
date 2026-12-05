@@ -22,7 +22,7 @@ flowchart TD
   FW --> L[ログ・状態監視]
 ```
 
-V1.0はブラウザGUIを標準とし、WindowsではEXE/ショートカット、Ubuntuではアプリケーションランチャーからクリック起動できることを目標とする。専用ウィンドウは将来の追加機能（pywebview候補）とし、初期開発に要求しない。どちらのOSをメイン開発PCにしてもよい。
+V1.0はブラウザGUIを標準とし、WindowsではEXE/ショートカット、Ubuntuではアプリケーションランチャーからクリック起動できることを目標とする。専用ウィンドウは将来の追加機能（pywebview候補）とし、初期開発に要求しない。開発者はWindows 11 x64とUbuntu 24.04 LTS x64のどちらでも、同じソースからネイティブに開発・テストできる構成とする。正式Windows版はWindows上でビルドし、開発ツールを導入していないWindows PCで動作を確認する。
 
 ## 文書の読み方
 
@@ -31,9 +31,10 @@ V1.0はブラウザGUIを標準とし、WindowsではEXE/ショートカット�
 | [docs/SYSTEM_SPEC.md](docs/SYSTEM_SPEC.md) | 完成形・機能要求・暫定ハード仕様・責務・受入条件 |
 | [docs/FIRST_STEPS.md](docs/FIRST_STEPS.md) | 初回の具体的な操作・Git設定・Codex開始手順 |
 | [docs/GUI_ARCHITECTURE.md](docs/GUI_ARCHITECTURE.md) | ブラウザ/専用ウィンドウ分離、起動・配布・OS差の方針 |
-| [ROADMAP.md](ROADMAP.md) | Phase 0–14の実装順序・タスク・完了条件 |
+| [ROADMAP.md](ROADMAP.md) | Phase 0–14の実装順序・完了条件と、任意のPhase 15 |
 | [AGENTS.md](AGENTS.md) | Codexへの常時適用ルール |
 | [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) | 現在地点、次のタスク、未確認事項 |
+| [CHANGELOG.md](CHANGELOG.md) | 設計文書の改訂履歴 |
 | [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) | Git・環境構築・試験・リリース手順 |
 | [docs/INTERFACES.md](docs/INTERFACES.md) | 座標・データ形式・通信・工程の初期仕様案 |
 | [docs/SAFETY.md](docs/SAFETY.md) | 安全要求・試験前チェック・異常時動作 |
