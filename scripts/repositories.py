@@ -30,8 +30,13 @@ def show_status(path, revision):
     if Path(root).resolve() != path.resolve():
         raise ValueError("独立したGit作業ツリーではありません")
 
-    head = git(path, "rev-parse", "--verify", "HEAD")
-    print(f"  HEAD {head}")
+    try:
+        head = git(path, "rev-parse", "--verify", "--quiet", "HEAD")
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode != 1:
+            raise
+        head = None
+    print(f"  HEAD {head or '未コミット'}")
     print(git(path, "status", "--short", "--branch", "--untracked-files=normal"))
     if revision and revision.lower() != head:
         print(f"  指定コミットと不一致: {revision}")

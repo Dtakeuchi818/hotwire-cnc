@@ -1,7 +1,7 @@
 # Development Status
 
 最終更新: 2026-12-05（文書改訂 0.2.0-draft）
-状態: Phase 0 / IN_PROGRESS（Task 0.7 DONE、Task 0.4はWindows確認待ち、Task 0.1はライセンス保留）
+状態: Phase 1 / IN_PROGRESS（Task 1.1 DONE、Task 0.4はWindows確認待ち、Task 0.1はライセンス保留）
 
 ## 現在の地点
 
@@ -18,12 +18,12 @@
 
 | 項目 | 内容 |
 |---|---|
-| Task | 1.1 |
-| 対象 | hotwire-cnc |
-| 目的 | ESP32-S3向けファームウェアの開発環境とひな形を整える |
+| Task | 1.2 |
+| 対象 | hotwire-cnc_firmware |
+| 目的 | ESP32-S3単体でファームウェアのビルド・USB書き込み・シリアル出力を確認する |
 | 依存・保留 | このPCのUbuntu環境は確認済み。Task 0.4のWindows確認とTask 0.1のライセンス選定は別途対応 |
-| 作業 | ESP-IDF v6.1.1を導入し、FWリポジトリ、CMake、sdkconfig.defaults、board設定を整える |
-| 完了条件 | 固定版でESP32-S3向けのひな形をビルドできる。USB書き込み・ログ確認は1.2で扱う |
+| 作業 | Ubuntuで基板単体をUSB接続してポートを確認し、ユーザー許可のもとで書き込み・出力確認を行う。Windowsでも別途再現する |
+| 完了条件 | 両OSでビルド・書き込みを再現し、起動ログを記録する |
 
 ## 実装・試験の状況
 
@@ -31,7 +31,7 @@
 |---|---|---|
 | 機械・CAD | 一部確認 | 上下駆動ユニット片側は設計済み・製作中（ユーザー申告）。CADファイルは不要。他ユニットの仕様は必要時に確認 |
 | 回路・部品 | 一部確認 | 購入済みのESP32-S3開発ボード、TMC2209モジュール、上下駆動用モータを下記に記録 |
-| FW・PCソフト | 未確認 | 現在のGit・コード・環境を確認する |
+| FW・PCソフト | 一部確認 | UbuntuのESP-IDF v6.1.1で初期FWをビルド済み。PCソフトは未着手 |
 | 実機試験 | 未確認 | 本文書作成時に試験していない |
 | 配布 | 未着手の想定 | 実リポジトリ・成果物の有無を確認する |
 
@@ -49,7 +49,7 @@
 
 - GitHub上の公開範囲、ライセンス。
 - Task 0.1はライセンス設定を保留しているため、ROADMAP上は未完了。
-- Freenove基板の型番・USB方式、ESP-IDF v6.1.1の導入・ビルド確認、uv/Pythonパッチ/Node.jsの固定版。
+- Freenove基板の型番・USB方式、WindowsでのESP-IDF v6.1.1導入・ビルド確認、uv/Pythonパッチ/Node.jsの固定版。
 - モータ・ドライバ・電源の正確な定格、スイッチ入力回路、GPIO配置、保護・遮断方式。
 - 機械幅・各軸ストローク、電熱線有効長・ばね余裕、非通電落下防止方式。
 - 加工速度、停止距離、位置/加工精度、張力、加熱電力等の安全上限・合格基準。
@@ -168,3 +168,12 @@
 - ESP32-S3向けにESP-IDF v6.1.1を採用し、`toolchain.yaml` に記録した。[Espressif公式リリース](https://github.com/espressif/esp-idf/releases/tag/v6.1.1) を確認。導入・ビルド・実機試験は未実施。
 - 検証: `git diff --check`。Git: `feature/0.2-doc-review` 上で未コミット。
 - 次: Task 1.1でUbuntuのFW開発環境とひな形を整える。
+
+### 2026-12-05 — Task 1.1 初期ファームウェアのビルド
+
+- 親の隣に `hotwire-cnc_firmware` をローカルで初期化。ESP32-S3をCMakeで指定し、商品表記に合わせて8 MBフラッシュを `sdkconfig.defaults` に設定した。起動確認用のログを出す最小C++アプリを作成した。
+- UbuntuでEIMの環境有効化スクリプトを読み込み、`idf.py --version` でv6.1.1を確認。`idf.py build` が成功し、`build/hotwire_cnc_firmware.bin` を生成した。
+- 親の状態確認スクリプトで初回コミット前のFWリポジトリも表示できるようにした。`git diff --check` を実行。
+- Windowsのビルド、基板への書き込み、シリアル出力は未確認。基板固有GPIO・USBコンソール方式は現物確認後に設定する。
+- Git: FWは `feature/1.1-bootstrap` 上の初回コミット前。親は `feature/0.2-doc-review` 上で未コミット。
+- 次: Task 1.2で基板単体へのUSB書き込みと起動ログを確認する。

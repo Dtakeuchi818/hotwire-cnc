@@ -12,7 +12,7 @@ repositories:
     phase: 1
     url: null
     revision: null
-    status: planned
+    status: local
   hotwire-cnc_client:
     phase: 3
     url: null

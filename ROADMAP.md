@@ -84,7 +84,7 @@ HotWire_CNC_workspace/
 ### Phase 1 — ESP32開発環境・基本回路
 対象: hotwire-cnc_firmware、hotwire-cnc/electronics
 
-- [ ] 1.1 FWリポジトリ作成、ESP-IDF版固定、CMake・sdkconfig.defaults・board設定
+- [x] 1.1 FWリポジトリ作成、ESP-IDF版固定、CMake・sdkconfig.defaults・board設定
 - [ ] 1.2 両OSでhello_worldをビルド・書き込み・シリアル出力
 - [ ] 1.3 GPIO出力、GPIO入力、タイマ周期信号、PWMの個別サンプル
 - [ ] 1.4 低電圧電源、ヒューズ、遮断、GND、USB逆流防止、電源立上がり確認
