@@ -10,7 +10,7 @@ repositories:
     status: verified
   hotwire-cnc_firmware:
     phase: 1
-    url: null
+    url: git@github.com:Dtakeuchi818/hotwire-cnc_firmware.git
     revision: null
     status: local
   hotwire-cnc_client:
@@ -20,9 +20,9 @@ repositories:
     status: planned
   hotwire-cnc_wing-designer:
     phase: 7
-    url: null
+    url: git@github.com:Dtakeuchi818/hotwire-cnc_wing-designer.git
     revision: null
-    status: planned
+    status: local
   hotwire-cnc_core:
     phase: 8
     url: null

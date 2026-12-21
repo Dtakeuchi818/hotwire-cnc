@@ -1,20 +1,22 @@
 # Development Status
 
-最終更新: 2026-12-05（文書改訂 0.2.0-draft）
-状態: Phase 1 / IN_PROGRESS（Task 1.1 DONE、Task 0.4はWindows確認待ち、Task 0.1はライセンス保留）
+最終更新: 2026-12-21（文書改訂 0.2.0-draft）
+状態: Phase 1・7（Task 7.2 DONE） / IN_PROGRESS（Task 1.1 DONE、Task 0.4はWindows確認待ち、Task 0.1はライセンス保留）
 
 ## 現在の地点
 
 - 完成形・機能構成・リポジトリ命名規則を設計方針として整理済み。
 - 本文書一式を作成済み。親リポジトリのリモート設定と初回コミットをローカルで確認済み。購入済み部品3点と上下駆動ユニット片側の製作状況を記録済み。機械側のCADは前提にせず、仕様は必要時にユーザーへ確認する。実機試験は未実施。このPCの開発環境はUbuntu 24.04。Git、エディタ、uv、Python 3.12を確認済み。Windows 11での確認は別途行う。
 - 親リポジトリ名は `hotwire-cnc`、子は `hotwire-cnc_〇〇`。
-- 親リポジトリの `main` は `origin/main` を追跡する。Task 0.2の着手時点で、ローカルの `main` と `origin/main` は `a05be1c`（`ドキュメントを更新`）で一致。
-- `origin` は `git@github.com:Dtakeuchi818/hotwire-cnc.git`。今回、GitHub上の公開範囲とリモートの最新状態はネットワーク経由で再確認していない。
+- 通常の作業ブランチは親・FWともに `main`。今回の記録更新前、親のHEADは `de768e8`、FWのHEADは `871ad9b`。いずれも手元の `origin/main` と一致。
+- 親・FWの `origin` は `repositories.yaml` に記録。GitHub上の公開範囲と最新状態は今回ネットワーク経由で確認していない。
 - ライセンス設定は今回保留。公開・配布前に再検討する。
 - Windows 11 x64とUbuntu 24.04 LTS x64の両方をネイティブ開発の対象とする。V1.0はブラウザGUIを標準とし、Windowsでは開発ツール未導入のPCでインストーラから導入し、ショートカットで起動できることを受入条件とする。
-- 必須文書5点のレビューを完了し、ROADMAPのTask 0.2を更新した。
+- Task 0.2・0.3と0.5〜0.7を完了。Task 0.4はUbuntuの確認を完了し、Windowsの確認待ち。Task 1.1ではESP-IDF v6.1.1で初期FWをビルドした。
 
 ## 次に着手するタスク
+
+翼設計は次にTask 7.3（補間・共通対応点）へ進む。以下は並行するFW側の予定。
 
 | 項目 | 内容 |
 |---|---|
@@ -183,3 +185,29 @@
 - ユーザー指定により、通常はローカルの `main` を使う。親の `main` は `feature/0.2-doc-review` の既存コミット `31aeb2e` までfast-forwardした。FWは初回コミット前のステージ済みファイルを保持して `main` に切り替えた。
 - 検証: 両リポジトリの `git status --short --branch` と親の `git diff --check`。文書更新は未コミット。pushは未実施。
 - 次: Task 1.2。
+
+### 2026-12-05 — 作業終了時の記録
+
+- 機械: 上下駆動ユニット片側は設計済み・製作中。ESP32-S3開発ボード、TMC2209、上下駆動用NEMA 17を棚卸しした。動作範囲などの機械仕様は必要になった時点で確認する。
+- 開発環境: Ubuntu 24.04でuvとPython 3.12の仮想環境を確認済み。ESP-IDFはEIMが用意する専用環境を使い、v6.1.1に固定した。
+- FW: Task 1.1を完了。Ubuntuで `idf.py build` が成功し、`build/hotwire_cnc_firmware.bin` を生成。今回の終了確認では成果物の存在を確認した。Windowsでのビルド、基板への書き込み、シリアル出力は未確認。
+- Git: `git status --short --branch`、`git log`、FWの `git remote -v` と `git branch -avv` を確認。記録更新前は親の `main` が `de768e8`、FWの `main` が `871ad9b` で、どちらも作業ツリーはクリーン。FWのリモートURLを管理YAMLに追記した。親の今回の文書・管理YAMLの更新は未コミット。
+- 次: Task 1.2。Ubuntuで駆動・加熱回路から切り離したESP32-S3開発ボードをUSB接続し、ポートを確認する。書き込みの許可と条件を確認した後、`Hello from HotWire CNC firmware` のシリアル出力を記録する。Windowsでの再現は別途行う。
+
+### 2026-12-21 — Task 7.1 IN_PROGRESS
+
+- 兄弟の hotwire-cnc_wing-designer をローカルmainで初期化。CLI、uv.lock、テスト、wheel導入例、README、両OS用GitHub Actionsと試験成果物の保存を整備。親のrepositories.yamlはlocal。親はde768e8に未コミット変更あり、子は初回コミット前。外部作成・pushなし。
+- Ubuntu 24.04.5、Python 3.12.3、uv 0.13.13。uv sync --locked、uv run --locked wing-designer --help / --version、uv run --locked python -m unittest discover -s tests（3件）、uv build、uv run --locked python examples/check_wheel.py（新環境で3件）が成功。管理予定ファイルのみの別ディレクトリでも空キャッシュから同期・ビルド・wheel試験成功。
+- PyPIのDNS解決失敗でuv add --dev pytestは未完。requirements-test.txtにテスト依存を固定し、ローカルは PYTHONPATH=/usr/lib/python3/dist-packages .venv/bin/python -m pytest -q で既存pytest 7.4.4を利用し3件成功。CIのpytest 8.3.5は未検証。
+- 次はGitHub登録後の両OS CIと成果物確認。Windows 11実機確認は別途。ライセンス未決定。7.1の完了チェックは保留。後続は7.2。FW・実機操作なし。
+
+### 2026-12-21 — Task 7.1 DONE
+
+- ユーザーが子の初回コミットをpush。git status -sb、git branch -avv、git remote -vでmainとorigin/mainの一致（589712e）と作業ツリーに変更がないことを確認。
+- git ls-remoteはDNSエラー。GitHub APIで[初回pushのCI](https://github.com/Dtakeuchi818/hotwire-cnc_wing-designer/actions/runs/50769698414)を確認。Ubuntu 24.04、Windows Server 2022とも成功し、各成果物を確認。Windows 11実機は未確認。
+- 親のrepositories.yamlにURLを登録し、ROADMAPの7.1を完了に更新。親は未コミット。次は7.2（Selig/Lednicer形式のDAT入力）。
+
+### 2026-12-21 — Task 7.2 DONE
+
+- wing-designer 589712eに未コミット変更。Selig/Lednicerの読み込み、上下面分離、連続同一点の除去、交差・点数等の検証、inspect CLI、合成サンプルとテストを追加。正規化済みの前後縁x/c許容差は暫定±0.001。
+- Ubuntuで uv sync --locked、uv run --locked wing-designer inspect examples/selig.dat（上3点、下4点）、システムpytest 7.4.4（7件）、uv build、uv run --locked python examples/check_wheel.py（7件）、git diff --check が成功。今回のWindows・CI、外部DATは未確認。親も未コミット。次は7.3。
